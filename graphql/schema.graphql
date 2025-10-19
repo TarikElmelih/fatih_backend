@@ -1,0 +1,7 @@
+# Import all GraphQL schema files
+#import types/*.graphql
+#import inputs/*.graphql
+#import queries/*.graphql
+#import mutations/*.graphql
+#import subscriptions/*.graphql
+#import enums/*.graphql

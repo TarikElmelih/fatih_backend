@@ -1,0 +1,9 @@
+type Currency {
+    id: ID!
+    name: String!
+    symbol: String!
+    code: String!
+    is_active: Boolean!
+    created_at: DateTime!
+    updated_at: DateTime!
+}
