@@ -1,0 +1,10 @@
+type Role {
+    id: ID!
+    name: String!
+    guard_name: String!
+    permissions: [Permission!]!
+    users: [User!]!
+    users_count: Int!
+    created_at: DateTime!
+    updated_at: DateTime!
+}

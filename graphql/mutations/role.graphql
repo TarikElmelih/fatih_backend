@@ -1,0 +1,86 @@
+extend type Mutation {
+    "Assign a role to a user."
+    assignRole(
+        user_id: ID! @rules(apply: ["required", "exists:users,id"])
+        role: String! @rules(apply: ["required", "string", "exists:roles,name"])
+    ): User! @field(resolver: "App\\GraphQL\\Mutations\\Role\\AssignRoleMutation") @guard(with: ["sanctum"])
+
+    "Revoke a role from a user."
+    revokeRole(
+        user_id: ID! @rules(apply: ["required", "exists:users,id"])
+        role: String! @rules(apply: ["required", "string", "exists:roles,name"])
+    ): User! @field(resolver: "App\\GraphQL\\Mutations\\Role\\RevokeRoleMutation") @guard(with: ["sanctum"])
+
+    "Sync user roles (replace all roles with the provided ones)."
+    syncRoles(
+        user_id: ID! @rules(apply: ["required", "exists:users,id"])
+        roles: [String!]!
+    ): User! @field(resolver: "App\\GraphQL\\Mutations\\Role\\SyncRolesMutation") @guard(with: ["sanctum"])
+
+    "Assign a permission to a user."
+    assignPermission(
+        user_id: ID! @rules(apply: ["required", "exists:users,id"])
+        permission: String! @rules(apply: ["required", "string", "exists:permissions,name"])
+    ): User! @field(resolver: "App\\GraphQL\\Mutations\\Permission\\AssignPermissionMutation") @guard(with: ["sanctum"])
+
+    "Revoke a permission from a user."
+    revokePermission(
+        user_id: ID! @rules(apply: ["required", "exists:users,id"])
+        permission: String! @rules(apply: ["required", "string", "exists:permissions,name"])
+    ): User! @field(resolver: "App\\GraphQL\\Mutations\\Permission\\RevokePermissionMutation") @guard(with: ["sanctum"])
+
+    "Sync user permissions (replace all permissions with the provided ones)."
+    syncPermissions(
+        user_id: ID! @rules(apply: ["required", "exists:users,id"])
+        permissions: [String!]!
+    ): User! @field(resolver: "App\\GraphQL\\Mutations\\Permission\\SyncPermissionsMutation") @guard(with: ["sanctum"])
+
+    "Give a permission to a role."
+    giveRolePermission(
+        role: String! @rules(apply: ["required", "string", "exists:roles,name"])
+        permission: String! @rules(apply: ["required", "string", "exists:permissions,name"])
+    ): Role! @field(resolver: "App\\GraphQL\\Mutations\\Role\\GiveRolePermissionMutation") @guard(with: ["sanctum"])
+
+    "Revoke a permission from a role."
+    revokeRolePermission(
+        role: String! @rules(apply: ["required", "string", "exists:roles,name"])
+        permission: String! @rules(apply: ["required", "string", "exists:permissions,name"])
+    ): Role! @field(resolver: "App\\GraphQL\\Mutations\\Role\\RevokeRolePermissionMutation") @guard(with: ["sanctum"])
+
+    "Create a new role."
+    createRole(
+        name: String! @rules(apply: ["required", "string", "max:255", "unique:roles,name"])
+        guard_name: String! @rules(apply: ["required", "string", "max:255"])
+        permissions: [String!]
+    ): Role! @field(resolver: "App\\GraphQL\\Mutations\\Role\\CreateRoleMutation") @guard(with: ["sanctum"])
+
+    "Update an existing role."
+    updateRole(
+        id: ID! @rules(apply: ["required", "exists:roles,id"])
+        name: String @rules(apply: ["string", "max:255"])
+        guard_name: String @rules(apply: ["string", "max:255"])
+    ): Role! @field(resolver: "App\\GraphQL\\Mutations\\Role\\UpdateRoleMutation") @guard(with: ["sanctum"])
+
+    "Delete a role."
+    deleteRole(
+        id: ID! @rules(apply: ["required", "exists:roles,id"])
+    ): Boolean! @field(resolver: "App\\GraphQL\\Mutations\\Role\\DeleteRoleMutation") @guard(with: ["sanctum"])
+
+    "Create a new permission."
+    createPermission(
+        name: String! @rules(apply: ["required", "string", "max:255", "unique:permissions,name"])
+        guard_name: String! @rules(apply: ["required", "string", "max:255"])
+    ): Permission! @field(resolver: "App\\GraphQL\\Mutations\\Permission\\CreatePermissionMutation") @guard(with: ["sanctum"])
+
+    "Update an existing permission."
+    updatePermission(
+        id: ID! @rules(apply: ["required", "exists:permissions,id"])
+        name: String @rules(apply: ["string", "max:255"])
+        guard_name: String @rules(apply: ["string", "max:255"])
+    ): Permission! @field(resolver: "App\\GraphQL\\Mutations\\Permission\\UpdatePermissionMutation") @guard(with: ["sanctum"])
+
+    "Delete a permission."
+    deletePermission(
+        id: ID! @rules(apply: ["required", "exists:permissions,id"])
+    ): Boolean! @field(resolver: "App\\GraphQL\\Mutations\\Permission\\DeletePermissionMutation") @guard(with: ["sanctum"])
+}

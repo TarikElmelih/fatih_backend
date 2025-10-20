@@ -1,0 +1,15 @@
+"Authentication payload containing user and token."
+type AuthPayload {
+    "The authenticated user."
+    user: User!
+    "The access token."
+    access_token: String!
+    "The token type."
+    token_type: String!
+}
+
+"Logout payload."
+type LogoutPayload {
+    "Success message."
+    message: String!
+}

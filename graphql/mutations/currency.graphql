@@ -1,0 +1,5 @@
+extend type Mutation {
+    createCurrency(input: CreateCurrencyInput! @spread): Currency! @create
+    updateCurrency(id: ID!, input: UpdateCurrencyInput! @spread): Currency! @update
+    deleteCurrency(id: ID!): Currency! @delete
+}

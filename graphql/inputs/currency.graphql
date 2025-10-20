@@ -1,0 +1,13 @@
+input CreateCurrencyInput {
+    name: String!
+    symbol: String!
+    code: String!
+    is_active: Boolean = true
+}
+
+input UpdateCurrencyInput {
+    name: String
+    symbol: String
+    code: String
+    is_active: Boolean
+}
